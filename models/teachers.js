@@ -1,10 +1,12 @@
 const mongoose = require("mongoose");
 
-const teachersModel = mongoose.model("Teacher", {
+const teacherSchema = mongoose.Schema({
   fullname: {
     type: String,
     required: true,
   },
 });
 
-module.exports = teachersModel;
+const teachersModel = mongoose.model("Teacher", teacherSchema);
+
+module.exports = { teacherSchema, teachersModel };

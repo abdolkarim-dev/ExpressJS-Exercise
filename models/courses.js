@@ -1,14 +1,12 @@
 const mongoose = require("mongoose");
+const {teacherSchema} = require("./teachers");
 
 const coursesModel = mongoose.model("Course", {
   title: {
     type: String,
     required: true,
   },
-  teacher: {
-    type: mongoose.Types.ObjectId,
-    ref: "Teacher",
-  },
+  teacher: teacherSchema,
 });
 
 module.exports = coursesModel;

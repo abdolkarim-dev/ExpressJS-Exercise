@@ -12,16 +12,19 @@ app.use(express.urlencoded());
 app.use(morgan("combined"));
 app.use(express.static(path.join(__dirname, "public")));
 
-const teacherModel = require("./models/teachers");
+const { teachersModel } = require("./models/teachers");
 const courcesModel = require("./models/courses");
 const coursesRouter = require("./Routers/courses");
 
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
   // res.sendFile(path.join(viewsPath, "index.html"));
 
+  const teacher = await teachersModel.findOne({
+    _id: "6b07d260366d839906af5427",
+  });
   courcesModel.create({
     title: "expres ",
-    teacher: "6b07d27d0bb8c8533ffbfc81",
+    teacher: teacher,
   });
   res.json({
     message: "New Course added",
